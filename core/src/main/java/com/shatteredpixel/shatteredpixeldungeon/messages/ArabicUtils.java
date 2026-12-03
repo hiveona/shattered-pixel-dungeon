@@ -120,7 +120,7 @@ public class ArabicUtils {
 				boolean arabicWord = false;
 				int j = i + 1;
 				while (j < input.length() && !splitOn(input.charAt(j))) {
-					if (Character.UnicodeBlock.of(input.charAt(j)) == Character.UnicodeBlock.ARABIC) {
+					if (input.charAt(j) >= '\u0600' && input.charAt(j) <= '\u06FF') { //Arabic block, checked by range for web support
 						arabicWord = true;
 					}
 					j++;
