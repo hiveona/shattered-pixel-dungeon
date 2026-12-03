@@ -62,13 +62,13 @@ val generateVersion = tasks.register("generateVersion") {
 // Full TeaVM reflection for ~2000 classes is far too heavy, so instead we generate a plain Java
 // lookup table (WebReflection) of every public game class, used via Reflection.provider.
 val generatedReflectionDir = layout.buildDirectory.dir("generated/reflection")
-val gameClassDirs = listOf("SPD-classes", "core", "services").map { rootProject.file("$it/build/classes/java/main") }
+val gameClassDirs = listOf("SPD-classes", "core").map { rootProject.file("$it/build/classes/java/main") }
 val externalJars = configurations.runtimeClasspath.get().incoming.artifactView {
     componentFilter { it is ModuleComponentIdentifier }
 }.files
 
 val generateReflection = tasks.register("generateReflection") {
-    dependsOn(":SPD-classes:classes", ":core:classes", ":services:classes")
+    dependsOn(":SPD-classes:classes", ":core:classes")
     val out = generatedReflectionDir
     val dirs = gameClassDirs
     val jars = externalJars
