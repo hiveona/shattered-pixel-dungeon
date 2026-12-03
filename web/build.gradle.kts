@@ -9,14 +9,14 @@ plugins {
 }
 
 val gdxTeaVMVersion = "1.6.2"
-val appName: String by rootProject.extra
-val appVersionName: String by rootProject.extra
-val appVersionCode: Int by rootProject.extra
-val appJavaCompatibility: JavaVersion by rootProject.extra
+val appName = rootProject.extra["appName"] as String
+val appVersionName = rootProject.extra["appVersionName"] as String
+val appVersionCode = rootProject.extra["appVersionCode"] as Int
 
+// gdx-teavm's libraries need Java 17; the shared game code stays on the project's Java version.
 java {
-    sourceCompatibility = appJavaCompatibility
-    targetCompatibility = appJavaCompatibility
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
 }
 
 tasks.withType<JavaCompile>().configureEach {
@@ -31,7 +31,7 @@ dependencies {
 
 // Version info is baked into a generated class, since the browser has no jar manifest.
 val generatedVersionDir = layout.buildDirectory.dir("generated/version")
-val generateVersion by tasks.registering {
+val generateVersion = tasks.register("generateVersion") {
     val out = generatedVersionDir
     inputs.property("version", appVersionName)
     inputs.property("code", appVersionCode)
