@@ -30,7 +30,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Compile game to JavaScript
-        run: ./gradlew --no-daemon --stacktrace -Dorg.gradle.jvmargs=-Xmx5g web:gdx_teavm_web_js_build
+        run: ./gradlew --no-daemon --stacktrace web:gdx_teavm_web_js_build
 
       - name: Locate web output
         id: out

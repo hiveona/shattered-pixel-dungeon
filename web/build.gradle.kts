@@ -68,5 +68,8 @@ gdxTeaVM {
         htmlTitle.set(appName)
         optimization.set(OptimizationLevel.BALANCED)
         obfuscated.set(true)
+        // TeaVM compiles in a separate process; the whole game needs far more than the 1 GB default
+        outOfProcess.set(true)
+        processMemory.set(8192)
     }
 }
