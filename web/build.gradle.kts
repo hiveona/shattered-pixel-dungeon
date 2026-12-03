@@ -25,6 +25,7 @@ tasks.withType<JavaCompile>().configureEach {
 
 dependencies {
     implementation(project(":core"))
+    implementation("com.badlogicgames.gdx:gdx-freetype:${rootProject.extra["gdxVersion"]}")
     implementation("com.github.xpenatan.gdx-teavm:gdx-freetype-web:$gdxTeaVMVersion")
     implementation("com.github.xpenatan.gdx-teavm:gdx-controllers-web:$gdxTeaVMVersion")
 }
