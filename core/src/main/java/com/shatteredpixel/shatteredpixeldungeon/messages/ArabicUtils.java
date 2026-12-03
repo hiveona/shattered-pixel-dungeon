@@ -9,7 +9,7 @@ import java.util.regex.Pattern;
 //various functions needed to convert or adjust Arabic text for display
 public class ArabicUtils {
 
-	private static Matcher ARMatcher = Pattern.compile("\\p{InArabic}|\\p{InARABIC_PRESENTATION_FORMS_B}").matcher("");
+	private static Matcher ARMatcher = Pattern.compile("[\\u0600-\\u06FF\\uFE70-\\uFEFF]").matcher(""); //Arabic + Arabic Presentation Forms-B, as ranges for web regex support
 
 	public static boolean containsARChars(String text){
 		return ARMatcher.reset(text).find();

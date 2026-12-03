@@ -142,6 +142,7 @@ import com.watabou.noosa.audio.Sample;
 import com.watabou.noosa.particles.Emitter;
 import com.watabou.noosa.tweeners.Tweener;
 import com.watabou.utils.Callback;
+import com.watabou.utils.DeviceCompat;
 import com.watabou.utils.GameMath;
 import com.watabou.utils.PlatformSupport;
 import com.watabou.utils.Point;
@@ -805,6 +806,12 @@ public class GameScene extends PixelScene {
 
 	public boolean waitForActorThread(int msToWait, boolean interrupt){
 		if (actorThread == null || !actorThread.isAlive()) {
+			return true;
+		}
+		if (DeviceCompat.isWeb()){
+			//browser threads are cooperative, so the render loop can never block on the actor thread.
+			// Whenever this code runs, the actor thread is already parked in a wait() and not mid-action.
+			if (interrupt) actorThread.interrupt();
 			return true;
 		}
 		synchronized (actorThread) {
