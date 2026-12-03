@@ -26,18 +26,31 @@ import com.watabou.noosa.Game;
 
 //wrapper for libGDX reflection
 public class Reflection {
+
+	//Optional replacement for reflection. Platforms without full reflection (the web build)
+	// set this to a generated lookup table of the game's classes.
+	public interface Provider {
+		//returns null if the class is unknown
+		Class forName( String name );
+		//returns null if the class is unknown or can't be instantiated
+		<T> T newInstance( Class<T> cls );
+	}
+
+	public static Provider provider = null;
 	
 	public static boolean isMemberClass( Class cls ){
+		if (provider != null) return false; //only used for sanity checks, which the provider can't do
 		return ClassReflection.isMemberClass(cls);
 	}
 	
 	public static boolean isStatic( Class cls ){
+		if (provider != null) return true;
 		return ClassReflection.isStaticClass(cls);
 	}
 	
 	public static <T> T newInstance( Class<T> cls ){
 		try {
-			return ClassReflection.newInstance(cls);
+			return newInstanceUnhandled(cls);
 		} catch (Exception e) {
 			Game.reportException(e);
 			return null;
@@ -45,12 +58,17 @@ public class Reflection {
 	}
 	
 	public static <T> T newInstanceUnhandled( Class<T> cls ) throws Exception {
+		if (provider != null){
+			T result = provider.newInstance(cls);
+			if (result != null) return result;
+			throw new Exception("Cannot instantiate class: " + (cls == null ? "null" : cls.getName()));
+		}
 		return ClassReflection.newInstance(cls);
 	}
 	
 	public static Class forName( String name ){
 		try {
-			return ClassReflection.forName( name );
+			return forNameUnhandled( name );
 		} catch (Exception e) {
 			Game.reportException(e);
 			return null;
@@ -58,6 +76,11 @@ public class Reflection {
 	}
 	
 	public static Class forNameUnhandled( String name ) throws Exception {
+		if (provider != null){
+			Class result = provider.forName(name);
+			if (result != null) return result;
+			throw new ClassNotFoundException(name);
+		}
 		return ClassReflection.forName( name );
 	}
 	

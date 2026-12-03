@@ -27,6 +27,7 @@ import com.github.xpenatan.gdx.teavm.backends.web.WebApplicationConfiguration;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.watabou.noosa.Game;
 import com.watabou.utils.FileUtils;
+import com.watabou.utils.Reflection;
 
 //Browser entry point. Compiled to JavaScript by gdx-teavm.
 public class WebLauncher {
@@ -34,6 +35,9 @@ public class WebLauncher {
 	public static void main(String[] args) {
 		Game.version = WebVersion.NAME;
 		Game.versionCode = WebVersion.CODE;
+
+		//class lookups (save files, item/buff creation) use a generated table instead of reflection
+		Reflection.provider = new WebReflection();
 
 		//saves, settings and rankings live in the browser's IndexedDB-backed local storage
 		FileUtils.setDefaultFileProperties(Files.FileType.Local, "");
