@@ -533,7 +533,9 @@ public class Bundle {
 	}
 
 	public static boolean write( Bundle bundle, OutputStream stream ){
-		return write(bundle, stream, compressByDefault);
+		//the web runtime's GZIP implementation fails on normal use, so web saves are written uncompressed
+		// (reading detects compression either way)
+		return write(bundle, stream, compressByDefault && !DeviceCompat.isWeb());
 	}
 
 	public static boolean write( Bundle bundle, OutputStream stream, boolean compressed ) {
